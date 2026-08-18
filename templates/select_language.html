@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Language | Spell Checker</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+      font-family: "Poppins", sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      margin: 0;
+    }
+
+    .container {
+      background: rgba(20, 30, 48, 0.92);
+      border-radius: 20px;
+      padding: 50px 60px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #00e5ff;
+      text-shadow: 0 0 8px #00e5ff;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: #00e5ff;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #00bcd4;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🌐 Choose Your Language</h2>
+    <form method="POST">
+      <button name="language" value="english" class="btn">English</button>
+      <button name="language" value="kannada" class="btn">ಕನ್ನಡ</button>
+    </form>
+  </div>
+</body>
+</html>

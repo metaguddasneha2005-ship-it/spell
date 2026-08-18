@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Check Word | Spell Checker</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+      font-family: "Poppins", sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      margin: 0;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      background: rgba(20, 30, 48, 0.92);
+      border-radius: 18px;
+      padding: 50px 45px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      color: #00e5ff;
+      text-shadow: 0 0 8px #00e5ff;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-weight: 400;
+      color: #b2bec3;
+      margin-bottom: 25px;
+    }
+
+    input[type=text] {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 20px;
+      box-sizing: border-box;
+      transition: 0.3s;
+    }
+
+    input[type=text]:focus {
+      box-shadow: 0 0 10px #00e5ff;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    input[type=submit] {
+      width: 100%;
+      background: #00e5ff;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type=submit]:hover {
+      background: #00bcd4;
+      transform: scale(1.03);
+    }
+
+    /* ✅ Popup messages */
+    .popup {
+      position: absolute;
+      top: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: black;
+      padding: 12px 25px;
+      border-radius: 12px;
+      font-weight: 600;
+      opacity: 0;
+      animation: fadePopup 3s ease forwards;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .popup.success {
+      background-color: #00e676;
+      box-shadow: 0 0 15px #00e676, 0 0 30px #00e67655;
+    }
+
+    .popup.error {
+      background-color: #ff5252;
+      box-shadow: 0 0 15px #ff5252, 0 0 30px #ff525255;
+    }
+
+    .popup .icon {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    @keyframes fadePopup {
+      0% { opacity: 0; transform: translate(-50%, -25px); }
+      20%, 80% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, -25px); }
+    }
+
+    .suggestions {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #b2bec3;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      color: #b2bec3;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    .back:hover {
+      color: #00e5ff;
+      text-shadow: 0 0 8px #00e5ff;
+    }
+
+    button:hover {
+      background: #00bcd4;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00bcd4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ✅ Popup message -->
+    {% if message %}
+      <div class="popup {{ status }}">
+        <span class="icon">
+          {% if status == 'success' %}
+            ✔
+          {% else %}
+            ✗
+          {% endif %}
+        </span>
+        {{ message }}
+      </div>
+    {% endif %}
+
+    <h2>🔍 Check a Word</h2>
+    <h3>Validate spelling using Finite Automata</h3>
+
+    <!-- 🌐 Language info -->
+    <p style="color:#b2bec3;">Current Language: 
+      <b>{{ session.language|capitalize }}</b>
+    </p>
+
+    <!-- 🌐 Change Language -->
+    <a href="{{ url_for('select_language') }}" 
+       style="display:inline-block; background:#00e5ff; color:#000; 
+              font-weight:600; border-radius:8px; padding:8px 16px; 
+              text-decoration:none; margin-bottom:15px; 
+              box-shadow:0 0 10px #00e5ff; transition:0.3s;">
+       🌐 Change Language
+    </a>
+
+    <!-- 🔄 Switch Language -->
+    <a href="{{ url_for('switch_language', lang='kannada' if session.language == 'english' else 'english') }}" 
+       style="display:inline-block; background:#00e5ff; color:#000; 
+              font-weight:600; border-radius:8px; padding:8px 16px; 
+              text-decoration:none; margin-bottom:15px; 
+              box-shadow:0 0 10px #00e5ff; transition:0.3s;">
+       🔄 Switch to {{ 'Kannada' if session.language == 'english' else 'English' }}
+    </a>
+
+    <!-- ✅ Word Checking Form -->
+    <form method="POST" action="{{ url_for('check_word_page') }}">
+      <input type="text" name="word" placeholder="Enter a word to check" required>
+      <input type="submit" value="Check Word">
+    </form>
+
+    {% if suggestions %}
+      <div class="suggestions">
+        <strong>Did you mean:</strong> {{ ", ".join(suggestions) }}
+      </div>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back">← Back to Dashboard</a>
+  </div>
+</body>
+</html>
